@@ -4,15 +4,15 @@
 
     <script>
             const params = new URLSearchParams(window.location.search);
-            const name = params.get('name');
-            const email = params.get('email');
+            const name = params.get('firstName');
+            const email = params.get('lastName');
             const message = params.get('message');
 
             const output = document.getElementById('output');
             if (name && email) {
                 output.innerHTML = `
-                    <p><strong>Name:</strong> ${name}</p>
-                    <p><strong>Email:</strong> ${email}</p>
+                    <p><strong>Name:</strong> ${firstName}</p>
+                    <p><strong>Email:</strong> ${lastName}</p>
                     <p><strong>Message:</strong> ${message || "(none)"}</p>
                 `;
             } else {
