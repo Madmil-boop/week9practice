@@ -1,0 +1,22 @@
+<body>
+    <h2>Form Submission Successful</h2>
+    <div id="output"></div>
+
+    <script>
+            const params = new URLSearchParams(window.location.search);
+            const name = params.get('name');
+            const email = params.get('email');
+            const message = params.get('message');
+
+            const output = document.getElementById('output');
+            if (name && email) {
+                output.innerHTML = `
+                    <p><strong>Name:</strong> ${name}</p>
+                    <p><strong>Email:</strong> ${email}</p>
+                    <p><strong>Message:</strong> ${message || "(none)"}</p>
+                `;
+            } else {
+                output.innerHTML = '<p>No data submitted.</p>';
+            }
+    </script>
+</body>
